@@ -1,0 +1,29 @@
+{
+  "feature_cols": [
+    "store_nbr",
+    "family_encoded",
+    "onpromotion",
+    "city_encoded",
+    "state_encoded",
+    "type_encoded",
+    "cluster",
+    "oil_price",
+    "is_holiday",
+    "year",
+    "month",
+    "day",
+    "dayofweek",
+    "weekofyear",
+    "quarter",
+    "is_weekend",
+    "is_month_start",
+    "is_month_end",
+    "lag_7",
+    "lag_14",
+    "rolling_mean_7"
+  ],
+  "target_col": "sales_log",
+  "n_samples": 1054944,
+  "n_features": 21,
+  "date_filter_start": "2016-01-01"
+}
