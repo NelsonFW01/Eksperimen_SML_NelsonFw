@@ -1,0 +1,50 @@
+name: Automated Data Preprocessing
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'preprocessing/**'
+      - 'store-sales-time-series-forecasting/**'
+  workflow_dispatch:
+
+jobs:
+  preprocessing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.12.7
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12.7'
+
+      - name: Check environment
+        run: |
+          python --version
+          pip --version
+          echo "Working directory: $(pwd)"
+          ls -la
+          echo "Dataset files:"
+          ls -la store-sales-time-series-forecasting/
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install pandas numpy scikit-learn
+
+      - name: Run preprocessing pipeline
+        run: |
+          python preprocessing/automate_NelsonFw.py
+          echo "Preprocessing completed"
+          ls -la preprocessing/store_sales_preprocessing/
+
+      - name: Commit and push preprocessed data
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add preprocessing/store_sales_preprocessing/
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update preprocessed dataset [skip ci]"
+          git push
